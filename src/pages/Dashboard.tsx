@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, User, Mail, Calendar, LogOut, Edit2, Sparkles } from 'lucide-react';
 import { ProfileEditModal } from '@/components/ProfileEditModal';
+import { getUserFriendlyError } from '@/lib/errorHandler';
 
 interface Profile {
   id: string;
@@ -38,7 +39,7 @@ export default function Dashboard() {
         toast({
           variant: 'destructive',
           title: 'Error fetching profile',
-          description: error.message,
+          description: getUserFriendlyError(error),
         });
       } else {
         setProfile(data);
@@ -55,7 +56,7 @@ export default function Dashboard() {
       toast({
         variant: 'destructive',
         title: 'Error signing out',
-        description: error.message,
+        description: getUserFriendlyError(error),
       });
     } else {
       navigate('/');
