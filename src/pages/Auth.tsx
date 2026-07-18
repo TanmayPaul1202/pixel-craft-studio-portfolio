@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Eye, EyeOff, LogIn, UserPlus, ArrowLeft, Sparkles, Mail } from 'lucide-react';
+import { getUserFriendlyError } from '@/lib/errorHandler';
 
 const emailSchema = z.string().email('Please enter a valid email address');
 const passwordSchema = z.string().min(6, 'Password must be at least 6 characters');
@@ -71,19 +72,11 @@ export default function Auth() {
       if (isLogin) {
         const { error } = await signIn(email, password);
         if (error) {
-          if (error.message.includes('Invalid login credentials')) {
-            toast({
-              variant: 'destructive',
-              title: 'Login Failed',
-              description: 'Invalid email or password. Please try again.',
-            });
-          } else {
-            toast({
-              variant: 'destructive',
-              title: 'Login Failed',
-              description: error.message,
-            });
-          }
+          toast({
+            variant: 'destructive',
+            title: 'Login Failed',
+            description: getUserFriendlyError(error),
+          });
         } else {
           toast({
             title: 'Welcome back!',
@@ -94,19 +87,11 @@ export default function Auth() {
       } else {
         const { error } = await signUp(email, password, fullName || undefined);
         if (error) {
-          if (error.message.includes('User already registered')) {
-            toast({
-              variant: 'destructive',
-              title: 'Sign Up Failed',
-              description: 'An account with this email already exists. Please log in instead.',
-            });
-          } else {
-            toast({
-              variant: 'destructive',
-              title: 'Sign Up Failed',
-              description: error.message,
-            });
-          }
+          toast({
+            variant: 'destructive',
+            title: 'Sign Up Failed',
+            description: getUserFriendlyError(error),
+          });
         } else {
           toast({
             title: 'Account created!',
@@ -268,7 +253,7 @@ export default function Auth() {
                 toast({
                   variant: 'destructive',
                   title: 'Google Sign In Failed',
-                  description: error.message,
+                  description: getUserFriendlyError(error),
                 });
                 setIsGoogleLoading(false);
               }
@@ -342,7 +327,7 @@ export default function Auth() {
                     toast({
                       variant: 'destructive',
                       title: 'Magic Link Failed',
-                      description: error.message,
+                      description: getUserFriendlyError(error),
                     });
                   } else {
                     toast({
