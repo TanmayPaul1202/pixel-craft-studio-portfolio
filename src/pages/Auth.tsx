@@ -87,19 +87,11 @@ export default function Auth() {
       } else {
         const { error } = await signUp(email, password, fullName || undefined);
         if (error) {
-          if (error.message.includes('User already registered')) {
-            toast({
-              variant: 'destructive',
-              title: 'Sign Up Failed',
-              description: 'An account with this email already exists. Please log in instead.',
-            });
-          } else {
-            toast({
-              variant: 'destructive',
-              title: 'Sign Up Failed',
-              description: error.message,
-            });
-          }
+          toast({
+            variant: 'destructive',
+            title: 'Sign Up Failed',
+            description: getUserFriendlyError(error),
+          });
         } else {
           toast({
             title: 'Account created!',
