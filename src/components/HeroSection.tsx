@@ -194,9 +194,9 @@ export function HeroSection({ onExploreWork, onContact }: HeroSectionProps) {
             {/* Glow behind title */}
             <div className="absolute inset-0 bg-gradient-to-r from-neon-blue/10 via-neon-purple/10 to-neon-magenta/10 blur-[80px] scale-150" />
             
-            <h1 className="relative text-[2.5rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[6.5rem] xl:text-[8rem] font-black leading-none tracking-tighter whitespace-nowrap" style={{ fontFamily: "'Playfair Display', serif" }}>
+            <h1 className="relative text-[2.5rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[6.5rem] xl:text-[8rem] font-normal leading-none tracking-wide whitespace-nowrap" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               <motion.span 
-                className="italic bg-clip-text text-transparent"
+                className="bg-clip-text text-transparent"
                 style={{
                   backgroundImage: 'linear-gradient(135deg, hsl(var(--neon-cyan)), hsl(var(--neon-blue)), hsl(var(--neon-purple)))',
                 }}
@@ -205,11 +205,11 @@ export function HeroSection({ onExploreWork, onContact }: HeroSectionProps) {
               >
                 Pixel
               </motion.span>
-              <span className="text-foreground/90 italic tracking-[0.2em] text-[0.5em] mx-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <span className="text-foreground/90 tracking-[0.2em] text-[0.55em] mx-3" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
                 Craft
               </span>
               <motion.span 
-                className="italic bg-clip-text text-transparent"
+                className="bg-clip-text text-transparent"
                 style={{
                   backgroundImage: 'linear-gradient(135deg, hsl(var(--neon-magenta)), hsl(var(--neon-purple)), hsl(var(--neon-blue)))',
                 }}
