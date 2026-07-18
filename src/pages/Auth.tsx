@@ -253,7 +253,7 @@ export default function Auth() {
                 toast({
                   variant: 'destructive',
                   title: 'Google Sign In Failed',
-                  description: error.message,
+                  description: getUserFriendlyError(error),
                 });
                 setIsGoogleLoading(false);
               }
@@ -327,7 +327,7 @@ export default function Auth() {
                     toast({
                       variant: 'destructive',
                       title: 'Magic Link Failed',
-                      description: error.message,
+                      description: getUserFriendlyError(error),
                     });
                   } else {
                     toast({
