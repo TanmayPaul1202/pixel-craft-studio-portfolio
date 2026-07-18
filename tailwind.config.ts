@@ -21,6 +21,7 @@ export default {
 			fontFamily: {
 				poppins: ['Poppins', 'sans-serif'],
 				orbitron: ['Orbitron', 'sans-serif'],
+				display: ['"Bebas Neue"', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

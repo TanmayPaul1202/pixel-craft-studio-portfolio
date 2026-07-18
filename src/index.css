@@ -200,6 +200,23 @@
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
   }
+
+  /* Global display font for headings and CTAs */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.02em;
+  }
+  button {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.06em;
+  }
+  /* Preserve body font for link-style buttons and small controls */
+  button.font-poppins,
+  button[data-preserve-font],
+  a.font-poppins {
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: normal;
+  }
   
   /* iOS-like selection */
   ::selection {
